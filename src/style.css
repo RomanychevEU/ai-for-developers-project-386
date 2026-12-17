@@ -173,3 +173,31 @@ em {
 		font-size: clamp(40px, 11vw, 68px);
 	}
 }
+
+.catalog {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+	gap: 20px;
+	list-style: none;
+	padding: 0;
+}
+.catalog li {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 24px;
+	background: white;
+	border: 1px solid #d9ddd5;
+	border-radius: 16px;
+}
+.catalog h3 {
+	margin: 12px 0 0;
+	font-size: 26px;
+	overflow-wrap: anywhere;
+}
+.catalog p {
+	overflow-wrap: anywhere;
+}
+.catalog button {
+	margin-top: auto;
+}

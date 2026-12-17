@@ -5,8 +5,9 @@
     "test": "node --test test/*.test.mjs",
     "build": "tsc && vite build",
     "start": "node server.mjs",
-    "lint": "biome lint src server.mjs test e2e playwright.config.ts",
-    "check": "npm run lint && npm run build && npm test && playwright test"
+    "lint": "biome lint src server.mjs api.mjs types.mjs slots.mjs test e2e playwright.config.ts openapi-ts.config.ts",
+    "check": "npm run lint && npm run build && npm test && playwright test",
+    "generate": "tsp compile contract/main.tsp --config tspconfig.yaml && openapi-ts"
   },
   "repository": {
     "type": "git",
@@ -25,7 +26,7 @@
     "@typespec/compiler": "1.19.0",
     "@typespec/http": "1.19.0",
     "@typespec/openapi3": "1.19.0",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "vite": "8.4.4"
   }
 }

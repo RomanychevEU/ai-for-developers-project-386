@@ -1,7 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { createApi } from "./api.mjs";
+
 export function app() {
+	const handleApi = createApi();
 	return createServer(async (req, res) => {
+		if (await handleApi(req, res)) return;
 		const path = req.url === "/" ? "/index.html" : req.url;
 		if (!/^\/(index\.html|assets\/[\w.-]+\.(js|css))$/.test(path)) {
 			res.writeHead(404).end();
