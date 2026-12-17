@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: sozvon-386
+    runtime: docker
+    plan: free
+    healthCheckPath: /
