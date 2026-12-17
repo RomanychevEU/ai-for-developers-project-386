@@ -8,5 +8,7 @@ test("serves the calendar", async (t) => {
 	t.after(() => server.close());
 	const response = await fetch(`http://127.0.0.1:${server.address().port}`);
 	assert.equal(response.status, 200);
-	assert.match(await response.text(), /Календарь звонков/);
+	const html = await response.text();
+	assert.match(html, /Календарь звонков/);
+	assert.match(html, /href="#booking"[^>]*>Записаться на звонок/);
 });
