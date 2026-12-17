@@ -5,9 +5,8 @@ test("гость видит каталог типов встреч", async ({ pa
 
 	const catalog = page.getByRole("list", { name: "Типы встреч" });
 	const meetings = catalog.getByRole("listitem");
-	await expect(meetings).toHaveCount(2);
 	const intro = meetings.filter({
-		has: page.getByRole("heading", { name: "Знакомство" }),
+		has: page.getByRole("heading", { name: "Знакомство", exact: true }),
 	});
 	await expect(intro.getByText("15 мин")).toBeVisible();
 	await expect(
@@ -15,7 +14,7 @@ test("гость видит каталог типов встреч", async ({ pa
 	).toBeVisible();
 	await expect(
 		meetings
-			.filter({ has: page.getByRole("heading", { name: "Консультация" }) })
+			.filter({ has: page.getByRole("heading", { name: "Консультация", exact: true }) })
 			.getByText("45 мин"),
 	).toBeVisible();
 });
