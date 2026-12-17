@@ -1,3 +1,4 @@
+import { TIME } from "./booking-time";
 import { listSlots } from "./generated/sdk.gen";
 import type { MeetingType, SlotDay } from "./generated/types.gen";
 import "./slots.css";
@@ -8,12 +9,13 @@ const DATE = new Intl.DateTimeFormat("ru-RU", {
 	month: "long",
 	timeZone: "UTC",
 });
-const WEEKDAY = new Intl.DateTimeFormat("ru-RU", { weekday: "short", timeZone: "UTC" });
-const MONTH = new Intl.DateTimeFormat("ru-RU", { month: "short", timeZone: "UTC" });
-const TIME = new Intl.DateTimeFormat("ru-RU", {
-	hour: "2-digit",
-	minute: "2-digit",
-	timeZone: "Europe/Moscow",
+const WEEKDAY = new Intl.DateTimeFormat("ru-RU", {
+	weekday: "short",
+	timeZone: "UTC",
+});
+const MONTH = new Intl.DateTimeFormat("ru-RU", {
+	month: "short",
+	timeZone: "UTC",
 });
 
 function button(label: string) {
@@ -36,7 +38,8 @@ function group(label: string, className: string) {
 export async function renderSlots(
 	root: HTMLElement,
 	type: MeetingType,
-	onSelect?: (start: string) => void,
+	onSelect: (slot?: { start: string; date: string }) => void,
+	preferredDate?: string,
 ) {
 	const panel = document.createElement("div");
 	panel.className = "slots-panel";
@@ -53,12 +56,15 @@ export async function renderSlots(
 	root.replaceChildren(panel);
 
 	try {
-		const { data } = await listSlots({ query: { typeId: type.id }, throwOnError: true });
+		const { data } = await listSlots({
+			query: { typeId: type.id },
+			throwOnError: true,
+		});
 		if (!root.contains(panel)) return;
 
 		const days = group("День встречи", "slot-days");
 		const times = group("Время начала", "slot-times");
-		let selectedStart: string | undefined;
+		let initialDay: HTMLButtonElement | undefined;
 
 		function showTimes(day: SlotDay) {
 			times.options.replaceChildren();
@@ -72,13 +78,12 @@ export async function renderSlots(
 			for (const start of day.starts) {
 				const label = TIME.format(new Date(start));
 				const timeButton = button(label);
-				timeButton.setAttribute("aria-pressed", String(start === selectedStart));
+				timeButton.setAttribute("aria-pressed", "false");
 				timeButton.addEventListener("click", () => {
-					selectedStart = start;
 					deselect(times.options);
 					timeButton.setAttribute("aria-pressed", "true");
 					status.textContent = `Выбрано: ${DATE.format(new Date(day.date))}, ${label}.`;
-					onSelect?.(start);
+					onSelect({ start, date: day.date });
 				});
 				times.options.append(timeButton);
 			}
@@ -93,25 +98,33 @@ export async function renderSlots(
 			dayButton.setAttribute("aria-label", DATE.format(date));
 			dayButton.setAttribute("aria-pressed", "false");
 			dayButton.addEventListener("click", () => {
+				if (dayButton.getAttribute("aria-pressed") === "true") return;
+				onSelect();
+				status.textContent = "";
 				deselect(days.options);
 				dayButton.setAttribute("aria-pressed", "true");
 				showTimes(day);
 			});
+			if (preferredDate === day.date) initialDay = dayButton;
 			days.options.append(dayButton);
 		}
 
 		status.textContent = "";
 		status.before(days.fieldset, times.fieldset);
-		days.options.querySelector("button")?.click();
+		(initialDay ?? days.options.querySelector("button"))?.click();
 	} catch {
 		if (!root.contains(panel)) return;
 		status.textContent = "Не удалось загрузить свободное время.";
 		const retry = button("Повторить");
-		retry.addEventListener("click", () => renderSlots(root, type, onSelect));
+		retry.addEventListener("click", () =>
+			renderSlots(root, type, onSelect, preferredDate),
+		);
 		panel.append(retry);
 	}
 }
 
 function deselect(group: HTMLElement) {
-	group.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+	group
+		.querySelector('[aria-pressed="true"]')
+		?.setAttribute("aria-pressed", "false");
 }

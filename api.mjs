@@ -1,3 +1,4 @@
+import { handleBookings } from "./bookings.mjs";
 import { handleSlots } from "./slots.mjs";
 import { createTypes, handleTypes } from "./types.mjs";
 
@@ -15,6 +16,8 @@ export function createApi() {
 				return handleTypes(req, res, state, url);
 			case "/api/slots":
 				return handleSlots(req, res, state, url);
+			case "/api/bookings":
+				return handleBookings(req, res, state);
 			default:
 				return false;
 		}

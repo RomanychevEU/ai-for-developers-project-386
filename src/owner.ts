@@ -1,3 +1,4 @@
+import { renderBookingList } from "./booking-list";
 import { createMeetingType, listMeetingTypes } from "./generated/sdk.gen";
 import type { MeetingType, MeetingTypeInput } from "./generated/types.gen";
 import "./owner.css";
@@ -41,7 +42,9 @@ export function renderOwner(root: HTMLElement) {
 					<ul class="catalog" aria-labelledby="owner-catalog-heading"></ul>
 				</section>
 			</div>
-			<section id="owner-bookings" aria-label="Предстоящие записи"></section>
+			<section class="owner-bookings" aria-labelledby="owner-bookings-heading">
+				<h2 id="owner-bookings-heading">Предстоящие записи</h2>
+			</section>
 		</section>
 	`;
 
@@ -51,8 +54,15 @@ export function renderOwner(root: HTMLElement) {
 	const catalog = root.querySelector(".catalog") as HTMLUListElement;
 	const catalogStatus = catalog.previousElementSibling as HTMLElement;
 
-	void listMeetingTypes({ throwOnError: true })
-		.then(({ data }) => {
+	const types = listMeetingTypes({ throwOnError: true }).then(
+		({ data }) => data,
+	);
+	void renderBookingList(
+		root.querySelector(".owner-bookings") as HTMLElement,
+		types,
+	);
+	void types
+		.then((data) => {
 			for (const type of data) appendType(catalog, type);
 			catalogStatus.textContent = "";
 		})
