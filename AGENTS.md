@@ -7,6 +7,6 @@ Node из .node-version. Установка `npm ci`, сборка `npm run buil
 
 ## Agent skills
 
-Восстанови набор командой `npx skills experimental_install` по skills-lock.json.
+Восстанови набор командой `npx skills@1.11.0 install` по skills-lock.json.
 Трекер GitHub Issues описан в docs/agents/issue-tracker.md, метки в docs/agents/triage-labels.md.
 Единый словарь GLOSSARY.md и решения docs/adr/ используются по docs/agents/domain.md.
