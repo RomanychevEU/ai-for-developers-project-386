@@ -237,10 +237,12 @@
           },
           "email": {
             "type": "string",
+            "minLength": 5,
             "maxLength": 254,
             "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
           }
-        }
+        },
+        "description": "Пробелы по краям имени, почты и идентификатора типа удаляются перед проверкой."
       },
       "Duration": {
         "type": "number",
@@ -300,7 +302,8 @@
           "duration": {
             "$ref": "#/components/schemas/Duration"
           }
-        }
+        },
+        "description": "Пробелы по краям названия и описания удаляются перед проверкой длины."
       },
       "SlotDay": {
         "type": "object",

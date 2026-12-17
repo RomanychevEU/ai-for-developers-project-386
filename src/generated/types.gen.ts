@@ -12,6 +12,9 @@ export type Booking = BookingInput & {
     end: string;
 };
 
+/**
+ * Пробелы по краям имени, почты и идентификатора типа удаляются перед проверкой.
+ */
 export type BookingInput = {
     typeId: string;
     /**
@@ -32,6 +35,9 @@ export type MeetingType = MeetingTypeInput & {
     id: string;
 };
 
+/**
+ * Пробелы по краям названия и описания удаляются перед проверкой длины.
+ */
 export type MeetingTypeInput = {
     name: string;
     description: string;

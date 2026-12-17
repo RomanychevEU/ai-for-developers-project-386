@@ -14,6 +14,7 @@ union Duration {
   90,
 }
 
+@doc("Пробелы по краям названия и описания удаляются перед проверкой длины.")
 model MeetingTypeInput {
   @minLength(1)
   @maxLength(80)
@@ -43,6 +44,7 @@ model SlotDay {
 @maxItems(14)
 model SlotDays is SlotDay[];
 
+@doc("Пробелы по краям имени, почты и идентификатора типа удаляются перед проверкой.")
 model BookingInput {
   typeId: string;
 
@@ -53,6 +55,7 @@ model BookingInput {
   @maxLength(80)
   name: string;
 
+  @minLength(5)
   @maxLength(254)
   @pattern("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
   email: string;
